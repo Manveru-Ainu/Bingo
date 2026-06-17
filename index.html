@@ -460,10 +460,81 @@ html,body{width:100%;min-height:100%;font-family:"Nunito",sans-serif;background:
 .rs-speed-btn.active{background:rgba(255,215,0,.15);border-color:#ffd700;color:#ffd700}
 .rs-speed-btn.active small{color:#ffa000}
 
+
+/* ═══ SCORING & RESULTS ════════════════════════════════════════════ */
+/* Results overlay */
+#results-screen{
+  display:none;position:fixed;inset:0;z-index:950;
+  background:linear-gradient(135deg,#0d1117,#1a1a2e);
+  flex-direction:column;align-items:center;
+  padding:20px;overflow-y:auto;
+}
+#results-screen.on{display:flex}
+.rs2-header{text-align:center;margin-bottom:24px;padding-top:10px}
+.rs2-name{font-family:"Fredoka One",sans-serif;font-size:clamp(18px,5vw,32px);color:white;margin-bottom:4px}
+.rs2-date{font-size:12px;color:#8b949e}
+.rs2-grade-circle{
+  width:120px;height:120px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 20px;border:4px solid;
+  font-family:"Fredoka One",sans-serif;
+}
+.rs2-grade-letter{font-size:48px;line-height:1}
+.rs2-grade-pct{font-size:13px;margin-top:2px}
+.grade-a{border-color:#56d364;color:#56d364;background:rgba(86,211,100,.1)}
+.grade-b{border-color:#79c0ff;color:#79c0ff;background:rgba(121,192,255,.1)}
+.grade-c{border-color:#ffd700;color:#ffd700;background:rgba(255,215,0,.1)}
+.grade-d{border-color:#ffa726;color:#ffa726;background:rgba(255,167,38,.1)}
+.grade-f{border-color:#f85149;color:#f85149;background:rgba(248,81,73,.1)}
+
+.rs2-breakdown{width:100%;max-width:480px;margin-bottom:20px}
+.rs2-breakdown h3{font-family:"Fredoka One",sans-serif;font-size:15px;color:var(--ta,#ffd700);margin-bottom:10px;text-align:center}
+.rs2-stat-row{display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px 12px;background:#161b22;border-radius:8px;margin-bottom:6px;font-size:13px}
+.rs2-stat-label{color:#c9d1d9}
+.rs2-stat-val{font-weight:800;color:var(--ta,#ffd700)}
+.rs2-bar-row{padding:4px 12px 10px;background:#161b22;border-radius:0 0 8px 8px;margin-top:-6px;margin-bottom:6px}
+.rs2-mini-bar{height:6px;background:#30363d;border-radius:6px;overflow:hidden}
+.rs2-mini-fill{height:100%;border-radius:6px;transition:width 1s ease}
+
+.rs2-btn{
+  background:linear-gradient(135deg,var(--ta,#ffd700),var(--tad,#ffaa00));
+  color:#1a1a2e;border:none;padding:13px 0;border-radius:12px;
+  font-family:"Fredoka One",sans-serif;font-size:17px;
+  cursor:pointer;width:100%;max-width:380px;touch-action:manipulation;
+  margin-bottom:10px;
+}
+.rs2-btn.secondary{background:#21262d;color:#c9d1d9;border:1px solid #30363d;font-size:14px}
+
+/* Teacher dashboard */
+#dashboard-screen{
+  display:none;position:fixed;inset:0;z-index:960;
+  background:#0d1117;flex-direction:column;
+  padding:0;overflow:hidden;
+}
+#dashboard-screen.on{display:flex}
+.dash-header{
+  background:#161b22;border-bottom:1px solid #30363d;
+  padding:14px 20px;display:flex;align-items:center;
+  gap:12px;flex-shrink:0;
+}
+.dash-title{font-family:"Fredoka One",sans-serif;font-size:20px;color:var(--ta,#ffd700);margin-right:auto}
+.dash-body{flex:1;overflow-y:auto;padding:16px 20px}
+.dash-section{margin-bottom:24px}
+.dash-section h3{font-family:"Fredoka One",sans-serif;font-size:16px;color:var(--ta,#ffd700);margin-bottom:12px;border-bottom:1px solid #30363d;padding-bottom:8px}
+.dash-table{width:100%;border-collapse:collapse;font-size:12px}
+.dash-table th{background:#21262d;color:#8b949e;text-transform:uppercase;font-size:10px;letter-spacing:.5px;padding:8px 12px;text-align:left}
+.dash-table td{padding:8px 12px;border-bottom:1px solid #21262d;color:#c9d1d9}
+.dash-table tr:hover td{background:#161b22}
+.dash-grade{display:inline-block;padding:2px 8px;border-radius:8px;font-weight:800;font-size:11px}
+.dash-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.dash-filter-btn{background:#21262d;border:1px solid #30363d;color:#8b949e;padding:5px 14px;border-radius:16px;font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.dash-filter-btn.on{background:var(--ta,#ffd700);color:#1a1a2e;border-color:var(--ta,#ffd700)}
+.dash-empty{color:#8b949e;text-align:center;padding:32px;font-style:italic}
+.dash-export-btn{background:#21262d;border:1px solid #30363d;color:#c9d1d9;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+
 </style>
 
 </head>
-  <script src="https://manveru-ainu.github.io/ManveruGames/manveru-credit.js"></script>
 <body class="theme-classic">
 
 <!-- WELCOME SCREEN -->
@@ -511,6 +582,7 @@ html,body{width:100%;min-height:100%;font-family:"Nunito",sans-serif;background:
     <button class="nb" onclick="showSec('cards')">🃏 All Cards</button>
     <button class="nb" onclick="showSec('verblist')">📚 Verbs</button>
     <button class="nb" onclick="showSec('stats')">📊 Stats</button>
+    <button class="nb" id="nav-dashboard" onclick="showDashboard()" style="display:none">🎓 Results</button>
     <button class="nb" onclick="window.print()">🖨</button>
   </nav>
 
@@ -2415,7 +2487,318 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) clearInterval(aiInterval);
 });
 
+
+// ═══ SCORING SYSTEM ══════════════════════════════════════════════════
+// Track per-verb attempt count (1st, 2nd, 3rd try)
+const verbAttempts = {};   // verbAttempts[verb] = tries used (1-3) or 0=skipped
+const sentScore    = {correct:0, total:0};
+
+// Called from submitConjugation when both answers correct
+function recordVerbSuccess(verb, triesUsed) {
+  verbAttempts[verb] = triesUsed;
+}
+
+// Called from skipConjugation
+function recordVerbSkipped(verb) {
+  if (!verbAttempts[verb]) verbAttempts[verb] = 0; // 0 = skipped
+}
+
+function calcScore() {
+  const pts = {conj1:0, conj2:0, conj3:0, skip:0, sent:sentScore.correct};
+  let verbPts = 0;
+  Object.values(verbAttempts).forEach(tries => {
+    if      (tries === 1) { pts.conj1++; verbPts += 10; }
+    else if (tries === 2) { pts.conj2++; verbPts += 7;  }
+    else if (tries === 3) { pts.conj3++; verbPts += 4;  }
+    else                  { pts.skip++;                  }
+  });
+  const sentPts  = sentScore.correct * 10;
+  const total    = verbPts + sentPts;
+  const maxScore = (Object.keys(verbAttempts).length * 10) + (sentScore.total * 10) || 240;
+  const pct      = Math.round((total / 240) * 100);
+  return { ...pts, verbPts, sentPts, total, pct,
+           maxVerb: Object.keys(verbAttempts).length * 10,
+           maxSent: sentScore.total * 10 };
+}
+
+function getGrade(pct) {
+  if (pct >= 90) return {letter:'A', cls:'grade-a'};
+  if (pct >= 80) return {letter:'B', cls:'grade-b'};
+  if (pct >= 70) return {letter:'C', cls:'grade-c'};
+  if (pct >= 60) return {letter:'D', cls:'grade-d'};
+  return {letter:'F', cls:'grade-f'};
+}
+
+function showResults() {
+  const sc  = calcScore();
+  const gr  = getGrade(sc.pct);
+  const name = myName || 'Player';
+
+  document.getElementById('rs2-name').textContent = '🎓 ' + name + "'s Results";
+  document.getElementById('rs2-date').textContent = new Date().toLocaleDateString('en-US',
+    {weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  const circle = document.getElementById('rs2-grade-circle');
+  circle.className = 'rs2-grade-circle ' + gr.cls;
+  document.getElementById('rs2-grade-letter').textContent = gr.letter;
+  document.getElementById('rs2-grade-pct').textContent    = sc.pct + '%';
+
+  document.getElementById('sc-conj1').textContent = sc.conj1 + ' verbs (+' + (sc.conj1*10) + ' pts)';
+  document.getElementById('sc-conj2').textContent = sc.conj2 + ' verbs (+' + (sc.conj2*7)  + ' pts)';
+  document.getElementById('sc-conj3').textContent = sc.conj3 + ' verbs (+' + (sc.conj3*4)  + ' pts)';
+  document.getElementById('sc-skip').textContent  = sc.skip  + ' verbs (0 pts)';
+  document.getElementById('sc-sent').textContent  = sc.sent  + ' / ' + sentScore.total + ' sentences (+' + sc.sentPts + ' pts)';
+  document.getElementById('sc-total').textContent = sc.total + ' / 240 pts (' + sc.pct + '%)';
+
+  document.getElementById('results-screen').classList.add('on');
+
+  // Save to Firebase
+  saveResultToFirebase(name, sc, gr.letter);
+}
+
+function closeResults() {
+  document.getElementById('results-screen').classList.remove('on');
+}
+
+// ═══ SAVE TO FIREBASE ════════════════════════════════════════════════
+async function saveResultToFirebase(name, sc, grade) {
+  const key = sanitizeKey(name) + '_' + Date.now();
+  const record = {
+    name,
+    grade,
+    pct:       sc.pct,
+    total:     sc.total,
+    conj1:     sc.conj1,
+    conj2:     sc.conj2,
+    conj3:     sc.conj3,
+    skipped:   sc.skip,
+    sentCorrect: sc.sent,
+    sentTotal:   sentScore.total,
+    roomCode:  roomCode || 'offline',
+    boardIdx:  myBoardIdx,
+    timestamp: Date.now(),
+    date:      new Date().toISOString(),
+  };
+  try {
+    await fbSet('/results/' + key, record);
+    console.log('Result saved to Firebase:', key);
+  } catch(e) {
+    console.warn('Could not save result:', e);
+  }
+}
+
+// ═══ TEACHER DASHBOARD ════════════════════════════════════════════════
+let allResults  = [];
+let dashFilterMode = 'all';
+
+async function showDashboard() {
+  document.getElementById('dashboard-screen').classList.add('on');
+  if (roomCode) {
+    document.getElementById('dash-filter-room').style.display = 'inline-block';
+    document.getElementById('dash-filter-room').textContent = 'Room ' + roomCode;
+  }
+  await loadDashboardData();
+}
+
+function closeDashboard() {
+  document.getElementById('dashboard-screen').classList.remove('on');
+}
+
+async function loadDashboardData() {
+  document.getElementById('dash-table-wrap').innerHTML = '<div class="dash-empty">Loading...</div>';
+  try {
+    const data = await fbGet('/results');
+    allResults = data ? Object.values(data).sort((a,b) => b.timestamp - a.timestamp) : [];
+    renderDashboard();
+  } catch(e) {
+    document.getElementById('dash-table-wrap').innerHTML =
+      '<div class="dash-empty">Could not load results. Check Firebase connection.</div>';
+  }
+}
+
+function dashFilter(mode) {
+  dashFilterMode = mode;
+  document.querySelectorAll('.dash-filter-btn').forEach(b => b.classList.remove('on'));
+  event.target.classList.add('on');
+  renderDashboard();
+}
+
+function renderDashboard() {
+  let rows = allResults;
+  if (dashFilterMode === 'room' && roomCode) {
+    rows = rows.filter(r => r.roomCode === roomCode);
+  }
+
+  if (rows.length === 0) {
+    document.getElementById('dash-table-wrap').innerHTML =
+      '<div class="dash-empty">No results found for this filter.</div>';
+    document.getElementById('dash-summary').innerHTML = '';
+    return;
+  }
+
+  // Grade color map
+  const gradeColor = {A:'#56d364',B:'#79c0ff',C:'#ffd700',D:'#ffa726',F:'#f85149'};
+
+  const tableHTML = `
+    <table class="dash-table">
+      <thead><tr>
+        <th>#</th><th>Name</th><th>Grade</th><th>Score</th>
+        <th>Conj 1st</th><th>Conj 2nd</th><th>Conj 3rd</th><th>Skipped</th>
+        <th>Sentences</th><th>Room</th><th>Date</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map((r,i) => `<tr>
+          <td>${i+1}</td>
+          <td><strong>${r.name}</strong></td>
+          <td><span class="dash-grade" style="background:${gradeColor[r.grade]||'#888'}22;color:${gradeColor[r.grade]||'#888'};border:1px solid ${gradeColor[r.grade]||'#888'}40">${r.grade} (${r.pct}%)</span></td>
+          <td>${r.total}/240</td>
+          <td>${r.conj1||0}</td><td>${r.conj2||0}</td><td>${r.conj3||0}</td><td>${r.skipped||0}</td>
+          <td>${r.sentCorrect||0}/${r.sentTotal||8}</td>
+          <td>${r.roomCode}</td>
+          <td style="white-space:nowrap">${new Date(r.timestamp).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'2-digit'})}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+  document.getElementById('dash-table-wrap').innerHTML = tableHTML;
+
+  // Summary stats
+  const avg    = Math.round(rows.reduce((s,r)=>s+r.pct,0)/rows.length);
+  const grades = rows.reduce((g,r)=>{g[r.grade]=(g[r.grade]||0)+1;return g},{});
+  const best   = rows.reduce((b,r)=>r.pct>b.pct?r:b, rows[0]);
+  document.getElementById('dash-summary').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
+      <div style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;text-align:center">
+        <div style="font-family:'Fredoka One',sans-serif;font-size:28px;color:var(--ta,#ffd700)">${rows.length}</div>
+        <div style="font-size:11px;color:#8b949e">Students</div>
+      </div>
+      <div style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;text-align:center">
+        <div style="font-family:'Fredoka One',sans-serif;font-size:28px;color:var(--ta,#ffd700)">${avg}%</div>
+        <div style="font-size:11px;color:#8b949e">Class Average</div>
+      </div>
+      <div style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;text-align:center">
+        <div style="font-family:'Fredoka One',sans-serif;font-size:28px;color:#56d364">${best.name}</div>
+        <div style="font-size:11px;color:#8b949e">Top Student (${best.pct}%)</div>
+      </div>
+      ${Object.entries(grades).map(([g,cnt])=>`
+        <div style="background:#161b22;border:1px solid ${gradeColor[g]||'#888'}40;border-radius:10px;padding:14px;text-align:center">
+          <div style="font-family:'Fredoka One',sans-serif;font-size:28px;color:${gradeColor[g]||'#888'}">${cnt}</div>
+          <div style="font-size:11px;color:#8b949e">Grade ${g}</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function exportCSV() {
+  let rows = allResults;
+  if (dashFilterMode === 'room' && roomCode) rows = rows.filter(r=>r.roomCode===roomCode);
+  if (!rows.length) return;
+  const cols = ['name','grade','pct','total','conj1','conj2','conj3','skipped','sentCorrect','sentTotal','roomCode','date'];
+  const csv  = [cols.join(','),
+    ...rows.map(r => cols.map(c => JSON.stringify(r[c]||'')).join(','))
+  ].join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = 'bingo-results-' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click(); URL.revokeObjectURL(url);
+}
+
+// ═══ HOOK INTO EXISTING FUNCTIONS ════════════════════════════════════
+// Patch submitConjugation to record attempt count
+const _origSubmit = window.submitConjugation;
+window.submitConjugation = function() {
+  const wasTries = modalTries;
+  _origSubmit && _origSubmit();
+  // If modal closed (success), record
+  if(document.getElementById('conj-modal').style.display === 'none') {
+    recordVerbSuccess(modalVerb, wasTries + 1);
+  }
+};
+
+// Patch skipConjugation
+const _origSkip = window.skipConjugation;
+window.skipConjugation = function() {
+  recordVerbSkipped(modalVerb);
+  _origSkip && _origSkip();
+};
+
+// Patch onSentenceCorrect to track totals
+const _origSentOk = window.onSentenceCorrect;
+window.onSentenceCorrect = function(boardIdx, lineIdx, tense) {
+  sentScore.correct++;
+  _origSentOk && _origSentOk(boardIdx, lineIdx, tense);
+};
+
+// Track sentence total when a Check is attempted
+const _origCheckSent = window.checkSent;
+window.checkSent = async function(boardIdx, lineIdx, tense) {
+  // Count this as a sentence attempted (only once per slot)
+  const key = boardIdx+'-'+lineIdx+'-'+tense;
+  if(!window._sentAttempted) window._sentAttempted = {};
+  if(!window._sentAttempted[key]){
+    window._sentAttempted[key] = true;
+    sentScore.total++;
+  }
+  await _origCheckSent(boardIdx, lineIdx, tense);
+};
+
+// Patch claimBingo to show results
+const _origClaim = window.claimBingo;
+window.claimBingo = function(boardIdx) {
+  _origClaim && _origClaim(boardIdx);
+  // Show results after brief delay
+  setTimeout(() => showResults(), 1500);
+};
+
 </script>
+
+
+<!-- RESULTS SCREEN -->
+<div id="results-screen">
+  <div class="rs2-header">
+    <div class="rs2-name" id="rs2-name"></div>
+    <div class="rs2-date" id="rs2-date"></div>
+  </div>
+  <div class="rs2-grade-circle" id="rs2-grade-circle">
+    <div class="rs2-grade-letter" id="rs2-grade-letter"></div>
+    <div class="rs2-grade-pct" id="rs2-grade-pct"></div>
+  </div>
+  <div class="rs2-breakdown">
+    <h3>📊 Score Breakdown</h3>
+    <div class="rs2-stat-row"><span class="rs2-stat-label">✏️ Conjugations correct (1st try)</span><span class="rs2-stat-val" id="sc-conj1"></span></div>
+    <div class="rs2-stat-row"><span class="rs2-stat-label">✏️ Conjugations correct (2nd try)</span><span class="rs2-stat-val" id="sc-conj2"></span></div>
+    <div class="rs2-stat-row"><span class="rs2-stat-label">✏️ Conjugations correct (3rd try)</span><span class="rs2-stat-val" id="sc-conj3"></span></div>
+    <div class="rs2-stat-row"><span class="rs2-stat-label">⏭ Conjugations skipped / missed</span><span class="rs2-stat-val" id="sc-skip"></span></div>
+    <div class="rs2-stat-row"><span class="rs2-stat-label">📝 Sentences correct (AI checked)</span><span class="rs2-stat-val" id="sc-sent"></span></div>
+    <div class="rs2-stat-row"><span class="rs2-stat-label">⭐ Total score</span><span class="rs2-stat-val" id="sc-total"></span></div>
+  </div>
+  <button class="rs2-btn" onclick="closeResults()">← Back to Game</button>
+  <button class="rs2-btn secondary" onclick="showDashboard()">📊 View All Results</button>
+</div>
+
+<!-- TEACHER DASHBOARD -->
+<div id="dashboard-screen">
+  <div class="dash-header">
+    <div class="dash-title">📊 Results Dashboard</div>
+    <div class="dash-filter" id="dash-filter">
+      <button class="dash-filter-btn on" onclick="dashFilter('all')">All Sessions</button>
+      <button class="dash-filter-btn" id="dash-filter-room" onclick="dashFilter('room')" style="display:none">This Room</button>
+    </div>
+    <button class="dash-export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+  </div>
+  <div class="dash-body">
+    <div class="dash-section">
+      <h3>🏆 Student Results</h3>
+      <div id="dash-table-wrap"><div class="dash-empty">Loading results...</div></div>
+    </div>
+    <div class="dash-section">
+      <h3>📈 Class Summary</h3>
+      <div id="dash-summary"></div>
+    </div>
+  </div>
+  <div style="padding:12px 20px;border-top:1px solid #30363d;flex-shrink:0">
+    <button class="rs2-btn secondary" style="max-width:200px" onclick="closeDashboard()">← Close</button>
+  </div>
+</div>
 
 </body>
 </html>
