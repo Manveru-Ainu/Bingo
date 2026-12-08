@@ -2800,5 +2800,11 @@ window.claimBingo = function(boardIdx) {
   </div>
 </div>
 
+<script>
+/* Sin internet: guarda este juego en el dispositivo (solo funciona abierto desde https). */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
 </body>
 </html>
