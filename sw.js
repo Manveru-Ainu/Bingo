@@ -2,10 +2,10 @@
    Guarda este juego en el dispositivo la primera vez que se abre con conexión.
    Estrategia: la página usa la red primero (para recibir actualizaciones) y, si no hay
    internet, la copia guardada. Librerías y tipografías se sirven desde la copia guardada. */
-const CACHE  = 'mg-Chess-v1';            /* sube el número (v2, v3...) cuando cambies el juego */
+const CACHE  = 'mg-Bingo-v1';            /* sube el número (v2, v3...) cuando cambies el juego */
 const PAGES  = ['./', './index.html'];                 /* obligatorio: si no se puede guardar, no se instala */
-const EXTRA  = ['https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js'];                 /* opcional: librerías y recursos externos */
-const FONTCSS = ['https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap'];              /* hojas de Google Fonts (se guardan también sus archivos) */
+const EXTRA  = [];                 /* opcional: librerías y recursos externos */
+const FONTCSS = ['https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap'];              /* hojas de Google Fonts (se guardan también sus archivos) */
 const HOSTS  = ['fonts.googleapis.com', 'fonts.gstatic.com', 'unpkg.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
 
 self.addEventListener('install', (e) => {
@@ -29,7 +29,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('mg-Chess-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('mg-Bingo-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
